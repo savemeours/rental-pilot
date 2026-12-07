@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Pilot</title>
+<style>
+:root{color-scheme:dark;background:#111d29;color:#eff5f4;font:16px/1.55 system-ui,sans-serif}body{margin:0}main{max-width:900px;margin:auto;padding:clamp(24px,6vw,72px)}header{padding:0 0 36px;border-bottom:1px solid #3b5060}h1{font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:-.05em;margin:0 0 18px}h2{font-size:23px;margin:0 0 12px}p{max-width:63ch;color:#c7d8de}a{color:#b3f3dc}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ecbf72;outline-offset:4px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.actions a,button{padding:10px 15px;border-radius:8px;border:1px solid #84b7b0;text-decoration:none;background:transparent;color:#b3f3dc;font:inherit}.actions a:first-child,button{background:#b3f3dc;color:#152934}section{padding:24px 0;border-bottom:1px solid #3b5060}li+li{margin-top:8px}code{color:#ecbf72}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}label{display:block}input{display:block;box-sizing:border-box;width:100%;margin:5px 0 12px;padding:8px;border:1px solid #63808b;border-radius:6px;font:inherit}output{display:block;margin-top:12px;color:#b3f3dc}
+</style>
+</head>
+<body><main>
+<header><h1>Rental Pilot</h1><p>Asisten Rent Car Manager untuk memilih pesanan, menjaga kondisi armada, dan mengejar rating 4,5 tanpa mengabaikan kas.</p><div class="actions"><a href="https://github.com/savemeours/rental-pilot/archive/refs/heads/main.zip">Unduh ekstensi</a><a href="https://taploka.io/game/rent-car-manager">Buka Rent Car Manager</a></div></header>
+<section><h2>Pasang dan jalankan</h2><ol><li>Ekstrak ZIP. Di Chrome atau Edge, buka <code>chrome://extensions</code> atau <code>edge://extensions</code>.</li><li>Aktifkan Mode Pengembang, pilih <strong>Muat yang belum dipaketkan</strong>, lalu pilih folder hasil ekstrak yang berisi <code>manifest.json</code>.</li><li>Buka garasi, masuk ke tab <strong>Pesanan</strong>, lalu pilih <strong>Mulai Rental Pilot</strong> pada panel dalam game.</li></ol><p>Asisten memilih pelanggan langganan, sewa dengan sopir, atau penyewa dengan dokumen dan pembayaran yang sesuai. Unit harus tersedia dengan kondisi minimal 65%. Peringatan GPS dan laporan pengembalian menghentikan simulasi agar kamu bisa menanganinya.</p><p>Mesin keputusan memakai aturan lokal dan tidak memerlukan akun AI atau API key. Pembelian, perawatan, cicilan, dan ekspansi diputuskan sendiri oleh pemain.</p></section>
+<section><h2>Cek cadangan kas</h2><p>Masukkan angka kas, total tagihan per siklus, dan biaya servis yang sudah direncanakan.</p><form id="budget"><div class="grid"><label>Kas usaha (Rp)<input required name="cash" type="number" min="0" step="1" inputmode="numeric"></label><label>Tagihan per siklus (Rp)<input required name="bill" type="number" min="0" step="1" inputmode="numeric"></label><label>Cadangan servis (Rp)<input required name="service" type="number" min="0" step="1" inputmode="numeric"></label></div><button>Hitung cadangan</button><output id="result" aria-live="polite"></output></form></section>
+</main><script>
+const budget=document.getElementById('budget');
+budget.addEventListener('submit',event=>{
+  event.preventDefault();
+  const {cash,bill,service}=Object.fromEntries([...new FormData(budget)].map(([key,value])=>[key,Number(value)]));
+  const left=cash-bill-service;
+  const rupiah=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0});
+  document.getElementById('result').textContent=left>=0?'Sisa setelah satu siklus dan cadangan servis: '+rupiah.format(left):'Kekurangan cadangan: '+rupiah.format(-left);
+});
+</script></body>
+</html>

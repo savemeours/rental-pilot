@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Rental Pilot",
+  "version": "1.0.0",
+  "description": "Asisten lokal untuk mengelola pesanan Rent Car Manager.",
+  "content_scripts": [{
+    "matches": ["https://taploka.io/main/rent-car-manager", "https://taploka.io/main/rent-car-manager/*"],
+    "js": ["engine.js", "pilot.js"],
+    "all_frames": true
+  }]
+}
